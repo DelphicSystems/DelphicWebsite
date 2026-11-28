@@ -3,100 +3,229 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Delphic Systems</title>
-  <meta name="description" content="Delphic Systems is a quantitative hedge fund focused on algorithmic trading, applying machine learning and AI to systematic research and execution." />
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <title>Delphic Systems — Uncovering unseen patterns</title>
+  <meta name="description" content="Delphic Systems is an independent alpha research lab, built like a software company. A research engine that continuously finds and validates systematic strategies across asset classes." />
+  <meta name="theme-color" content="#0A0A0B" />
+  <meta property="og:title" content="Delphic Systems" />
+  <meta property="og:description" content="Uncovering unseen patterns. An independent alpha research lab, built like a software company." />
+  <link rel="icon" href="assets/img/mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=12" />
 </head>
 
 <body>
-  <header class="header">
-    <div class="container">
-      <nav class="nav">
-        <a class="brand" href="./">
-          <img class="logo-img" src="assets/img/logo.png" alt="Delphic Systems" width="34" height="34" />
-          <span>Delphic Systems</span>
-        </a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="omphalos" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="84" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="450 77.8" transform="rotate(-66.6 100 100)" />
+        <circle cx="100" cy="100" r="52" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="240 86.7" transform="rotate(115.5 100 100)" />
+        <circle cx="100" cy="100" r="16" fill="#FFB020" />
+      </symbol>
+    </defs>
+  </svg>
 
-        <div class="navlinks">
-          <a href="./">Home</a>
-          <a href="about/">About</a>
-          <a class="cta" href="mailto:hello@delphic-systems.com">Contact</a>
-        </div>
-      </nav>
-    </div>
+  <header class="nav" id="top">
+    <a class="brand" href="#top" aria-label="Delphic Systems, home">
+      <svg class="brand-mark" aria-hidden="true"><use href="#omphalos" /></svg>
+      <span class="wordmark"><b>delphic</b> systems</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#portfolio">Portfolio</a>
+      <a href="#engine">Research engine</a>
+      <a href="#software">Software</a>
+    </nav>
   </header>
 
-<main class="container">
-  <section class="hero">
-    <div class="hero-grid">
-      <div class="hero-card">
-        <div class="kicker">Quantitative hedge fund, research driven</div>
-        <h1>Uncovering unseen patterns in data.</h1>
-        <p class="lede">
-          Delphic Systems is a systematic investment firm focused on algorithmic trading.
-          We apply machine learning and AI to transform research into robust, automated strategies.
+  <main>
+    <!-- HERO: dot field with a hidden signal -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <h1 id="hero-title">Uncovering<br />unseen patterns.</h1>
+        <p class="statement">
+          Delphic Systems is an <b>independent alpha research lab</b> that discovers,
+          builds and runs <strong>automated trading strategies</strong>.
         </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#portfolio">What we're building</a>
+        </div>
+        <p class="hint mono" id="hint">Move the cursor. Find the signal in the noise.</p>
+      </div>
+      <dl class="facts">
+        <div class="fact"><dt class="mono">We are</dt><dd>An alpha research lab</dd></div>
+        <div class="fact"><dt class="mono">We build</dt><dd>Systematic trading strategies</dd></div>
+        <div class="fact"><dt class="mono">Across</dt><dd>Multiple asset classes</dd></div>
+        <div class="fact"><dt class="mono">We run like</dt><dd>A software company</dd></div>
+      </dl>
+    </section>
 
-        <div class="hero-actions">
-          <a class="button primary" href="about/">Our approach</a>
-          <a class="button" href="mailto:hello@delphic-systems.com">Contact</a>
+    <!-- PORTFOLIO -->
+    <section class="section" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="wrap">
+        <div class="split split-top">
+          <div>
+            <p class="eyebrow">What we're building</p>
+            <h2 id="portfolio-title">A portfolio that never stops evolving.</h2>
+          </div>
+          <div>
+            <p class="muted">
+              Every algorithmic strategy has an expiry date. Markets adapt, edges get crowded, and what
+              worked last year quietly stops working.
+            </p>
+            <p class="muted">
+              So we never depend on one. Our research engine keeps finding new, independent strategies
+              across asset classes. As old ones fade, they retire and fresh ones take their place.
+              The portfolio keeps renewing itself, and keeps growing.
+            </p>
+          </div>
+        </div>
+
+        <figure class="chart-card reveal">
+          <canvas id="portfolio-chart" role="img" aria-label="Illustration: a live, scrolling chart. Strategies join and retire over time; together they form one smoother, rising portfolio line."></canvas>
+          <figcaption class="chart-bar">
+            <label class="chart-control" for="nstrat">
+              <span class="mono">Strategies</span>
+              <input type="range" id="nstrat" min="1" max="12" value="1" />
+              <output class="mono" id="nstrat-out" for="nstrat">1</output>
+            </label>
+            <span class="chart-legend mono">
+              <span class="li"><span class="key key-strat"></span>Single strategy</span>
+              <span class="li"><span class="key key-port"></span>Portfolio</span>
+              <span class="li"><span class="key key-join"></span>Joins</span>
+              <span class="li"><span class="key key-retire"></span>Retires</span>
+            </span>
+            <span class="chart-note mono">Illustrative simulation. Not real data.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- RESEARCH ENGINE -->
+    <section class="section section-alt" id="engine" aria-labelledby="engine-title">
+      <div class="wrap">
+        <p class="eyebrow">The research engine</p>
+        <h2 id="engine-title">Always running. Always finding.</h2>
+        <p class="muted">
+          Research at Delphic isn't a project, it's a process. A well-organised engine moves ideas
+          from hypothesis to production, around the clock, and feeds what it learns back in.
+        </p>
+        <ol class="pipeline">
+          <li class="step reveal">
+            <span class="step-n mono">01</span>
+            <h3>Find</h3>
+            <p>Every strategy starts as a hypothesis about how markets behave, and an edge that has a reason to exist.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-n mono">02</span>
+            <h3>Test</h3>
+            <p>Experiments, not anecdotes: out-of-sample and walk-forward validation. Most ideas die here. That is the point.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-n mono">03</span>
+            <h3>Deploy</h3>
+            <p>What survives joins the portfolio and runs as software, with risk limits built in and every decision logged.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-n mono">04</span>
+            <h3>Watch</h3>
+            <p>Live results are measured against what research expected. Drift gets caught and goes back to step one.</p>
+          </li>
+        </ol>
+        <div class="loopline" aria-hidden="true"><span class="loopdot"></span></div>
+      </div>
+    </section>
+
+    <!-- SOFTWARE -->
+    <section class="section" id="software" aria-labelledby="software-title">
+      <div class="wrap">
+        <div class="split split-top">
+          <div>
+            <p class="eyebrow">How we operate</p>
+            <h2 id="software-title">Built like a software company.</h2>
+          </div>
+          <p class="muted">
+            Most of the work behind a good strategy isn't the idea. It's everything around it.
+            We treat research and trading as engineering problems, and run them the way the best
+            software teams run their products.
+          </p>
+        </div>
+        <ul class="features">
+          <li class="feature reveal">
+            <span class="mono feature-k">01</span>
+            <h3>Everything is code</h3>
+            <p>Every strategy, experiment and result is versioned and reproducible. Nothing lives in someone's head.</p>
+          </li>
+          <li class="feature reveal">
+            <span class="mono feature-k">02</span>
+            <h3>Tested before trusted</h3>
+            <p>Changes go through automated checks before they touch a market. Same bar for research and for production.</p>
+          </li>
+          <li class="feature reveal">
+            <span class="mono feature-k">03</span>
+            <h3>Automated end to end</h3>
+            <p>From data to execution, the pipeline runs without manual steps, so people spend their time on research.</p>
+          </li>
+          <li class="feature reveal">
+            <span class="mono feature-k">04</span>
+            <h3>Watched around the clock</h3>
+            <p>Live systems are monitored continuously, with alerts and controls that act before anyone has to.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- DELPHI -->
+    <section class="section section-alt delphi" id="delphi" aria-labelledby="delphi-title">
+      <div class="wrap split">
+        <div class="delphi-mark" aria-hidden="true">
+          <svg class="omph" viewBox="0 0 200 200">
+            <circle class="omph-ping" cx="100" cy="100" r="16" />
+            <g class="omph-spin omph-outer"><g class="omph-breathe"><circle class="omph-ring" cx="100" cy="100" r="84" stroke-dasharray="450 77.8" transform="rotate(-66.6 100 100)" /></g></g>
+            <g class="omph-spin omph-inner"><g class="omph-breathe"><circle class="omph-ring" cx="100" cy="100" r="52" stroke-dasharray="240 86.7" transform="rotate(115.5 100 100)" /></g></g>
+            <circle class="omph-dot" cx="100" cy="100" r="16" />
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow">Why Delphic</p>
+          <h2 id="delphi-title">The centre of the world.</h2>
+          <p class="muted">
+            The ancient Greeks marked Delphi with the <em>omphalos</em>, the navel of the world,
+            and carved two words over the temple door: <span class="greek">ΓΝΩΘΙ ΣΕΑΥΤΟΝ</span>, know thyself.
+          </p>
+          <p class="muted">
+            Our mark is that stone seen from above: two orbits and a centre. The rings are the noise.
+            The dot is what's left once you've earned it. And knowing yourself, for us, means knowing
+            exactly where your edge ends.
+          </p>
         </div>
       </div>
+    </section>
 
-      <div class="side">
-        <div class="stat">
-          <div class="label">Focus</div>
-          <div class="value">Algorithmic trading</div>
-        </div>
-        <div class="stat">
-          <div class="label">Methods</div>
-          <div class="value">ML and AI research</div>
-        </div>
-        <div class="stat">
-          <div class="label">Principle</div>
-          <div class="value">Discipline over noise</div>
-        </div>
+    <!-- STATUS -->
+    <section class="section contact" id="status" aria-labelledby="status-title">
+      <div class="wrap">
+        <p class="eyebrow">Status</p>
+        <h2 id="status-title">Currently in stealth.</h2>
+        <p class="muted">For now we trade only our own capital, while we build the engine and grow the portfolio. More soon.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <h2>What we do</h2>
-    <div class="grid">
-      <div class="card">
-        <strong>Research and signal discovery</strong>
-        <p>We test hypotheses, engineer features, and validate signals with rigorous out of sample evaluation.</p>
-      </div>
-      <div class="card">
-        <strong>Systematic execution</strong>
-        <p>Strategies are deployed through automated pipelines designed for reliability, monitoring, and fast iteration.</p>
-      </div>
-      <div class="card">
-        <strong>Risk first design</strong>
-        <p>Position sizing, controls, and stress testing are built in from day one, not added later.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0;">
-    <div class="card">
-      <strong>Note</strong>
-      <p style="margin-top:8px;">
-        This website is for informational purposes only and does not constitute investment advice or an offer of services.
-      </p>
-    </div>
-  </section>
-</main>
+    </section>
+  </main>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <div>© <span id="year"></span> Delphic Systems</div>
-      <div><a href="about/">About</a> · <a href="mailto:hello@delphic-systems.com">Contact</a></div>
+    <div class="wrap footer-inner">
+      <div class="brand brand-small">
+        <svg class="brand-mark" aria-hidden="true"><use href="#omphalos" /></svg>
+        <span class="wordmark"><b>delphic</b> systems</span>
+      </div>
+      <p class="disclaimer">
+        Delphic Systems does not manage third-party capital and does not offer investment services.
+        This website is for information only. Nothing here is investment advice, a solicitation, or a promise of results.
+      </p>
+      <p class="mono small">© <span id="year"></span> Delphic Systems · <a href="privacy/">Privacy</a></p>
     </div>
   </footer>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+  <script src="assets/js/main.js?v=12" defer></script>
+  <script src="assets/js/portfolio.js?v=12" defer></script>
 </body>
 </html>
